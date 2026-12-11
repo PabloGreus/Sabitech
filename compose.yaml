@@ -27,6 +27,8 @@ services:
       MYSQL_DATABASE: sabitech
       MYSQL_USER: admin
       MYSQL_PASSWORD: sa_aodbvfe-tech_ñ@
+    ports:
+      - 127.0.0.1:3306:3306
     volumes:
       - mysql_data:/var/lib/mysql
 
@@ -42,7 +44,7 @@ services:
   frontend:
     container_name: frontend
     build:
-      context: ../Sabitech/FrontEnd
+      context: ./FrontEnd
       dockerfile: Dockerfile
     ports:
       - "127.0.0.1:5173:5173"
