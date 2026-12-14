@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id('id_usuario');
             $table->string('nombre', 100);
             $table->string('correo', 100)->unique();
+            $table->timestamp('correo_verificado_en')->nullable();
             $table->string('contraseña', 255);
             $table->enum('rol', ['usuario', 'ponente', 'personal_de_acceso'])->default('usuario');
             $table->timestamp('fecha_creacion')->useCurrent();
