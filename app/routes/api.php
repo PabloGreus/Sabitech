@@ -15,4 +15,7 @@ Route::post('/ReservaCharla', [ReservaController::class, 'ReservaCharla']);
 Route::delete('/cancelarReserva/{id_reserva}', [ReservaController::class, 'cancelarReserva']);
 Route::get('/asistencias/{id_usuario}', [AsistenciaController::class, 'asistencias']);
 Route::post('/asistencias', [AsistenciaController::class, 'registrarAsistencia']);
-Route::delete('/asistencias/{id_asistencia}', [AsistenciaController::class, 'eliminarAsistencia']);
+Route::post('/register/solicitar', [AuthController::class, 'solicitarRegistro'])
+    ->middleware('throttle:5,1');
+Route::post('/register/verificar', [AuthController::class, 'verificarRegistro'])
+    ->middleware('throttle:10,1');
