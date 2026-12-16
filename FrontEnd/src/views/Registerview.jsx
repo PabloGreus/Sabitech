@@ -1,10 +1,9 @@
 import { useState } from "react";
-import "../css/Login.css"; // Puedes reutilizar o adaptar tus estilos de login
+import "../css/Login.css";
 
-const REGISTER_ENDPOINT = "http://localhost:8080/api/register";
+const REGISTER_ENDPOINT = "http://localhost:8080/api/register/solicitar";
 
-// Props opcional: onSuccess(usuario) se ejecuta cuando el registro es correcto
-export default function Register({ onSuccess, onIrALogin }) {
+export default function Register({ onCodigoEnviado, onIrALogin }) {
   const [nombre, setNombre] = useState("");
   const [correo, setCorreo] = useState("");
   const [contrasena, setContrasena] = useState("");
@@ -15,7 +14,6 @@ export default function Register({ onSuccess, onIrALogin }) {
     e.preventDefault();
     setError("");
     setEnviando(true);
-    console.log("Enviando registro:", nombre, correo, contrasena);
     try {
       const res = await fetch(REGISTER_ENDPOINT, {
         method: "POST",
@@ -26,20 +24,16 @@ export default function Register({ onSuccess, onIrALogin }) {
         body: JSON.stringify({ nombre, correo, contraseña: contrasena }),
       });
       const data = await res.json().catch(() => ({}));
-      console.log("Respuesta del registro:", res.status, data);
 
       if (!res.ok) {
-        // 422 = error de validación o correo duplicado · 500 = error del servidor
         const detalle = data.errors
           ? Object.values(data.errors).flat().join(" ")
           : data.message;
         throw new Error(detalle || `Error ${res.status}`);
       }
-      console.log("Registro correcto:", data);
-      const usuario = data.user ?? data;
-      localStorage.setItem("user", JSON.stringify(usuario));
-      if (data.token) localStorage.setItem("token", data.token);
-      onSuccess?.(usuario);
+
+      // El usuario aún no existe en la BD: solo avisamos de que se envió el código
+      onCodigoEnviado?.(correo);
     } catch (err) {
       setError(
         err instanceof TypeError

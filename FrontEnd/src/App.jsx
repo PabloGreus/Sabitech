@@ -4,12 +4,14 @@ import "./css/App.css";
 import TalkCard from "./views/Talkcards";
 import LoginView from "./views/LoginView";
 import RegisterView from "./views/Registerview";
+import VerifyEmail from "./components/VerifyEmail";
 import ReservarView from "./views/ReservarView";
 import MisReservasView from "./views/MisReservasView";
 
 export default function App() {
   const [vista, setVista] = useState("login");
   const [charlaSeleccionada, setCharlaSeleccionada] = useState(null);
+  const [correoPendiente, setCorreoPendiente] = useState("");
 
   const haySesion = () => Boolean(localStorage.getItem("user"));
 
@@ -55,8 +57,19 @@ export default function App() {
 
       {vista === "register" && (
         <RegisterView
-          onSuccess={() => setVista("talks")}
           onIrALogin={() => setVista("login")}
+          onCodigoEnviado={(correo) => {
+            setCorreoPendiente(correo);
+            setVista("verificar");
+          }}
+        />
+      )}
+
+      {vista === "verificar" && (
+        <VerifyEmail
+          correo={correoPendiente}
+          onVolver={() => setVista("register")}
+          onVerificado={() => setVista("login")}
         />
       )}
 
